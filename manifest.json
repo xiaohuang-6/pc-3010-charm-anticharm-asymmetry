@@ -1,0 +1,95 @@
+{
+  "files": {
+    ".gitignore": {
+      "bytes": 110,
+      "sha256": "04906aee1c97ac5187d095d1c069040fe8beff32a1e24336b6b1195c7f96d39e"
+    },
+    "LICENSE": {
+      "bytes": 874,
+      "sha256": "00ac33df7cf2982ee1b4d0930a98219d8afa5cd8fa422b470b4fef9c33491e23"
+    },
+    "README.md": {
+      "bytes": 7838,
+      "sha256": "aec89d529b5a8c17405c4f0c564cac6b4c8a823937a4954c8d98463ad6e1ca3b"
+    },
+    "data/arb_cert_results.json": {
+      "bytes": 7568,
+      "sha256": "0184c524d0aee000ee20db1fe4c51237f6760eb873ebb74d17882fce545479f0"
+    },
+    "data/charm_model_results.json": {
+      "bytes": 14590,
+      "sha256": "dec89fe4408245b50864e082b7eec61a0e8607f7a5f247cd73f8f5d7705c0b48"
+    },
+    "data/legacy_archive_summary.json": {
+      "bytes": 2309,
+      "sha256": "5d830797e405801c6afba8e8ce02a1d037c263bcc8ab6fba40511d770034e8b8"
+    },
+    "data/lhapdf_summary.json": {
+      "bytes": 235478,
+      "sha256": "e0549986eb3c8dd655588d84fa8d026700dc500e5a70599ae425a6388c4102cb"
+    },
+    "data/primary_source_audit.json": {
+      "bytes": 7970,
+      "sha256": "99ae037ccc85cdda0e47bb515e1553b6995ac34ec071c01e6fd1654fa276651d"
+    },
+    "data/symbolic_proofs.json": {
+      "bytes": 6260,
+      "sha256": "37df6a5293366689273d2b0348817fd0fffa9625258ba60036942e1ad843fed6"
+    },
+    "log.md": {
+      "bytes": 4786,
+      "sha256": "caeeb821a7f51c696a1032a77112830da778faf613134e539c53f89219b458d9"
+    },
+    "proof.md": {
+      "bytes": 16769,
+      "sha256": "953bb3fd343663a5b421a16514cddb3c0e078f6c85c6d3680eaf9934c391d29f"
+    },
+    "src/arb_certify.py": {
+      "bytes": 11931,
+      "sha256": "b049f0cfabc700e5610dd8dba06f828508c10b2df3b796316fdae416832461b6"
+    },
+    "src/audit_legacy.py": {
+      "bytes": 6318,
+      "sha256": "2ebf9010a247e795f80edbadf343a77cde3dc4c4863c8e1159a126061fa50c6c"
+    },
+    "src/audit_lhapdf.py": {
+      "bytes": 6750,
+      "sha256": "6213673bcb2c864fc970f0638f69a1cec953108dc93355574ab1b58b731c5ee4"
+    },
+    "src/audit_primary_sources.py": {
+      "bytes": 9491,
+      "sha256": "1dff16f3b237f38253d6a058a2ee0a1fdd07406db6288255aa8bd6a233102cc1"
+    },
+    "src/build_manifest.py": {
+      "bytes": 2946,
+      "sha256": "cb71d0b95aab5ce17b96831e62716c7082e9d0179ccc8381c77f6f6cdada3b3f"
+    },
+    "src/charm_asym_solver.cpp": {
+      "bytes": 27056,
+      "sha256": "f1a6efd14663b11b81910e1deefd9182c5a98e4a15031516b08f94d37a3d52ab"
+    },
+    "src/exact_symbolic_proofs.py": {
+      "bytes": 13266,
+      "sha256": "0fd1e31a3d54fe2fb9069b46027974691003681a4266bf9762fa002767f9a4d2"
+    },
+    "src/lhapdf_extract.cpp": {
+      "bytes": 37689,
+      "sha256": "49954840acda5f6983d76e641dd4602e1729fcc8f2abf601a743b03cdffee9ff"
+    },
+    "src/tamper_suite.py": {
+      "bytes": 8211,
+      "sha256": "1cd5777fb2ff0c4331d035a021468943bf7d7b86f74be1d10e9655750c7f3921"
+    },
+    "trace/events.jsonl": {
+      "bytes": 285043,
+      "sha256": "afb8ece78e59444847c0e6c19fe8aad2090a0eb5d02f75dc6488e7b5904bef96"
+    },
+    "verify.sh": {
+      "bytes": 3444,
+      "sha256": "d6250c17e59303f2a3bf95956bcefc0559cb5bcabe3dd676a17e6f9606fe3746"
+    }
+  },
+  "n_files": 22,
+  "problem_id": "PC-003010",
+  "schema": "pc-manifest/1"
+}

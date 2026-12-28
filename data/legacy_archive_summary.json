@@ -1,0 +1,85 @@
+{
+  "columns": [
+    "a",
+    "b",
+    "cutoff",
+    "probe",
+    "full_number",
+    "number_or_truth",
+    "first_or_sharp",
+    "full_first_or_tapered"
+  ],
+  "crossing_x0_range": [
+    0.005685003,
+    0.3422727
+  ],
+  "full_first_moment_range": [
+    -0.1289432,
+    -0.03697628
+  ],
+  "max_abs_full_number_err": 2.499173e-06,
+  "max_rel_full_first_vs_analytic_err": 5.826426e-11,
+  "max_rel_probe_vs_analytic_err": 9.847857e-11,
+  "n_a_negative": 16845,
+  "n_a_nonnegative": 15923,
+  "n_negative_full_first_moment": 32768,
+  "n_negative_measured_first_moment": 32768,
+  "n_negative_residual_number_above_cut": 32768,
+  "schema": "pc3010-legacy-audit/1",
+  "solve_cpp_sha256": "a57e09be04baa44719aa748e72731d24388e75e2efb4c4804144aa765d88afa8",
+  "structural_defects": [
+    "forced_negative_all_positive_moments_cannot_represent_NNPDF40_or_LFHQCD",
+    "synthetic_beta_shape_no_data_no_PDF_grids_no_3loop_matching_no_DGLAP",
+    "midpoint_rule_x_eq_u6_degrades_near_a_eq_minus_0p85_giving_err_gt_1e-7",
+    "non_ISO_cpp17_bits_stdcpp_and_M_PI_macro",
+    "schema_columns_leaked_PC1500_sharp_tapered_labels"
+  ],
+  "tasks": {
+    "task_0": {
+      "cutoff_max": 0.09994671,
+      "cutoff_min": 0.01000035,
+      "max_abs_full_number": 2.456393e-06,
+      "n_rows": 8192,
+      "worst_row_summary": {
+        "a": -0.849829,
+        "b": 5.196292,
+        "full_number": -2.4563931201e-06
+      }
+    },
+    "task_1": {
+      "cutoff_max": 0.009996008,
+      "cutoff_min": 0.001000168,
+      "max_abs_full_number": 2.446709e-06,
+      "n_rows": 8192,
+      "worst_row_summary": {
+        "a": -0.849468,
+        "b": 7.15808,
+        "full_number": -2.4467090364e-06
+      }
+    },
+    "task_2": {
+      "cutoff_max": 0.0009999128,
+      "cutoff_min": 0.0001000036,
+      "max_abs_full_number": 2.499173e-06,
+      "n_rows": 8192,
+      "worst_row_summary": {
+        "a": -0.84963,
+        "b": 7.139034,
+        "full_number": -2.4991730032e-06
+      }
+    },
+    "task_3": {
+      "cutoff_max": 9.994904e-05,
+      "cutoff_min": 1.000148e-05,
+      "max_abs_full_number": 2.427605e-06,
+      "n_rows": 8192,
+      "worst_row_summary": {
+        "a": -0.849861,
+        "b": 4.609343,
+        "full_number": -2.4276046394e-06
+      }
+    }
+  },
+  "total_rows": 32768,
+  "worst_full_number_a": -0.84963
+}

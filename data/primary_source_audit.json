@@ -1,0 +1,291 @@
+{
+  "checks": [
+    {
+      "computed": 6.8918192512,
+      "id": "CALC-01",
+      "locator": "Eq. (4.20)",
+      "printed": 6.89182,
+      "quantity": "D_2^s / n_f",
+      "ref": "hep-ph/0403192",
+      "status": "match",
+      "tol": 0.0001
+    },
+    {
+      "computed": 178.0309230362,
+      "id": "CALC-02",
+      "locator": "Eq. (4.20)",
+      "printed": 178.03,
+      "quantity": "D_3^s / n_f",
+      "ref": "hep-ph/0403192",
+      "status": "match",
+      "tol": 0.01
+    },
+    {
+      "computed": 0.0003109622,
+      "id": "CALC-03",
+      "locator": "Eq. (18) text",
+      "printed": 0.0,
+      "quantity": "int_0^1 P_ns^(2)S(x)/n_f dx",
+      "ref": "hep-ph/0404240",
+      "status": "match",
+      "tol": 0.05
+    },
+    {
+      "computed": -0.0002730133,
+      "id": "CALC-04",
+      "locator": "Eq. (24)",
+      "printed": -0.0005,
+      "quantity": "<x(s-sbar)> at Q^2=20 GeV^2 (proxy valence)",
+      "ref": "hep-ph/0404240",
+      "status": "match",
+      "tol": 0.00025
+    },
+    {
+      "computed": 1.0,
+      "id": "CALC-05",
+      "locator": "Eq. (14)-(15)",
+      "printed": 1.0,
+      "quantity": "int_0^1 f_BHPS(x) dx",
+      "ref": "PLB 93 (1980) 451 / 2501.02507",
+      "status": "match",
+      "tol": 1e-12
+    },
+    {
+      "computed": 0.9999751235,
+      "id": "CALC-06",
+      "locator": "Table III (confining c, p. 48)",
+      "printed": 1.0,
+      "quantity": "A_printed / A_exact",
+      "ref": "arXiv:1311.1578",
+      "status": "match",
+      "tol": 0.005
+    },
+    {
+      "computed": 1.0002647652,
+      "id": "CALC-07",
+      "locator": "Table III (confining cbar, p. 48)",
+      "printed": 1.0,
+      "quantity": "Ab_printed / Ab_exact",
+      "ref": "arXiv:1311.1578",
+      "status": "match",
+      "tol": 0.005
+    },
+    {
+      "computed": 0.0099819663,
+      "id": "CALC-08",
+      "locator": "Table III (effmass c, p. 48)",
+      "printed": 1.0,
+      "quantity": "A_printed / A_exact (exponent 10^2 vs 10^4)",
+      "ref": "arXiv:1311.1578",
+      "status": "discrepancy",
+      "tol": 0.01
+    },
+    {
+      "computed": 0.0010004607,
+      "id": "CALC-09",
+      "locator": "Table III (effmass cbar, p. 48)",
+      "printed": 1.0,
+      "quantity": "Ab_printed / Ab_exact (exponent 10^0 vs 10^3)",
+      "ref": "arXiv:1311.1578",
+      "status": "discrepancy",
+      "tol": 0.01
+    },
+    {
+      "computed": 0.9999573878,
+      "id": "CALC-10",
+      "locator": "Table III (delta c, xB=0.57, p. 48)",
+      "printed": 1.0,
+      "quantity": "A_printed / A_exact",
+      "ref": "arXiv:1311.1578",
+      "status": "match",
+      "tol": 0.005
+    },
+    {
+      "computed": 1.0000977284,
+      "id": "CALC-11",
+      "locator": "Table III (delta cbar, xM=0.81, p. 48)",
+      "printed": 1.0,
+      "quantity": "Ab_printed / Ab_exact",
+      "ref": "arXiv:1311.1578",
+      "status": "match",
+      "tol": 0.005
+    },
+    {
+      "computed": 0.0134509563,
+      "id": "CALC-12",
+      "locator": "Eq. (42)-(43)",
+      "printed": 0.0134,
+      "quantity": "HLM confining P_c at C0=2.4%",
+      "ref": "arXiv:1311.1578",
+      "status": "match",
+      "tol": 0.002
+    },
+    {
+      "computed": -0.0005115182,
+      "id": "CALC-13",
+      "locator": "Eq. (6)-(7), p. 6",
+      "printed": -0.0005,
+      "quantity": "<r_E^2>^c [fm^2]",
+      "ref": "arXiv:2003.01078",
+      "status": "match",
+      "tol": 5e-05
+    },
+    {
+      "computed": -0.0003288331,
+      "id": "CALC-14",
+      "locator": "Eq. (6)-(7), p. 6",
+      "printed": -0.0003,
+      "quantity": "<r_M^2>^c [fm^2]",
+      "ref": "arXiv:2003.01078",
+      "status": "match",
+      "tol": 5e-05
+    },
+    {
+      "computed": 1.0,
+      "id": "CALC-15",
+      "locator": "Abstract & Eq. (5), p. 6 latest PDF",
+      "printed": 1.0,
+      "quantity": "mu_M^c PDF / lambda_0",
+      "ref": "arXiv:2003.01078",
+      "status": "match",
+      "tol": 1e-06
+    },
+    {
+      "computed": 0.0007010114,
+      "id": "CALC-16",
+      "locator": "Eq. (11)-(15), pp. 7-8",
+      "printed": 0.00047,
+      "quantity": "<x>_{c-cbar} from c5=0.018, alpha0=-2.066, a=0.480",
+      "ref": "arXiv:2003.01078",
+      "status": "discrepancy",
+      "tol": 0.00015
+    },
+    {
+      "computed": 0.0047478815,
+      "id": "CALC-17",
+      "locator": "Eq. (A.1), SD p. 2 (PDF p. 12)",
+      "printed": 0.0048,
+      "quantity": "CT18FC BHPS3 <x>_{c+}(Q0=1.265)",
+      "ref": "arXiv:2211.01387",
+      "status": "match",
+      "tol": 0.0003
+    },
+    {
+      "computed": 0.0040780289,
+      "id": "CALC-18",
+      "locator": "Eq. (A.1), SD p. 2 (PDF p. 12)",
+      "printed": 0.0041,
+      "quantity": "CT18X BHPS3 <x>_{c+}(Q0=1.265)",
+      "ref": "arXiv:2211.01387",
+      "status": "match",
+      "tol": 0.0003
+    },
+    {
+      "computed": 0.005660102,
+      "id": "CALC-19",
+      "locator": "Eq. (A.1), SD p. 2 (PDF p. 12)",
+      "printed": 0.0057,
+      "quantity": "CT18FC MBMC <x>_{c+}(Q0=1.265)",
+      "ref": "arXiv:2211.01387",
+      "status": "match",
+      "tol": 0.0003
+    },
+    {
+      "computed": 0.0060602761,
+      "id": "CALC-20",
+      "locator": "Eq. (A.1), SD p. 2 (PDF p. 12)",
+      "printed": 0.0061,
+      "quantity": "CT18FC MBME <x>_{c+}(Q0=1.265)",
+      "ref": "arXiv:2211.01387",
+      "status": "match",
+      "tol": 0.0003
+    },
+    {
+      "computed": 4267.0,
+      "id": "CALC-21",
+      "locator": "Table I (p. 8, sum of 12 listed rows)",
+      "printed": 4616.0,
+      "quantity": "sum(n_dat) vs printed Total",
+      "ref": "arXiv:2311.00743",
+      "status": "discrepancy",
+      "tol": 0
+    },
+    {
+      "computed": 50.776,
+      "id": "CALC-22",
+      "locator": "Main text & Table I",
+      "printed": 50.0,
+      "quantity": "(1.162 - 1.151) * 4616 vs '~50'",
+      "ref": "arXiv:2311.00743",
+      "status": "match",
+      "tol": 2.0
+    }
+  ],
+  "discrepancies": [
+    "CALC-08",
+    "CALC-09",
+    "CALC-16",
+    "CALC-21"
+  ],
+  "manual_only": [
+    {
+      "id": "MAN-01",
+      "locator": "p. 2 (below Fig. 1)",
+      "note": "Prints 'Upon allowing for a vanishing valence xc^- component' (means nonvanishing).",
+      "ref": "arXiv:2311.00743"
+    },
+    {
+      "id": "MAN-02",
+      "locator": "Table I, row 3 (p. 8)",
+      "note": "Latest PDF correctly prints 'DIS NC (collider)'; arXiv v1 HTML conversion rendered 'DIC NC (collider)'.",
+      "ref": "arXiv:2311.00743"
+    },
+    {
+      "id": "MAN-03",
+      "locator": "Ref. [4]",
+      "note": "Prints 'arXiv:2406.039943' (extra 9; correct ID is 2406.03943).",
+      "ref": "arXiv:2410.00187"
+    },
+    {
+      "id": "MAN-04",
+      "locator": "Eq. (10)",
+      "note": "Normalization integral prints '= C_{ccbar}' instead of '= 1'.",
+      "ref": "arXiv:2501.02507"
+    },
+    {
+      "id": "MAN-05",
+      "locator": "Sec. 6",
+      "note": "Prints 'proton's G_E^p(Q^2)' instead of charm form factor G_E^c(Q^2).",
+      "ref": "arXiv:2501.02507"
+    },
+    {
+      "id": "MAN-06",
+      "locator": "Title / PC challenge #6674",
+      "note": "Inline TeX p+\\!\\!^{20}Ne lacks empty base {}; normalized here as p+{}^{20}\\mathrm{Ne}.",
+      "ref": "arXiv:2406.03943"
+    },
+    {
+      "id": "MAN-07",
+      "locator": "Abstract",
+      "note": "LHCb Run 3 (13.6 TeV) D0, D+, Ds+ asymmetries: no significant production asymmetries observed for 2.5<p_T<25 GeV/c, 2.0<eta<4.5.",
+      "ref": "arXiv:2505.14494"
+    },
+    {
+      "id": "MAN-08",
+      "locator": "Sec. 2 after Eq. (6)",
+      "note": "arXiv v1 HTML dropped minus sign on mu_M^c = 0.00127(38)(5); latest PDF (PLB 808) restores mu_M^c = -0.00127(38)(5).",
+      "ref": "arXiv:2003.01078v1 vs latest PDF"
+    },
+    {
+      "id": "MAN-09",
+      "locator": "Header",
+      "note": "Official .info retains placeholder 'Reference: arXiv:xxxx.xxxxxx', 84 replicas (NumMembers: 85), and QMin=1.65 GeV.",
+      "ref": "NNPDF40_nnlo_as_01180_charmasy_LHCbZD.info"
+    }
+  ],
+  "manual_only_count": 9,
+  "n_calc": 22,
+  "n_discrepancy": 4,
+  "n_match": 18,
+  "schema": "pc3010-primary-audit/1"
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.o
+src/charm_asym_solver
+src/lhapdf_extract
+*.pdf
+*.tex
+*.bib
+*.tar.gz
+*.dat
+*.info

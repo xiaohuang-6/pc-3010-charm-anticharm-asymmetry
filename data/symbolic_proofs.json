@@ -1,0 +1,225 @@
+{
+  "all_zero_residual": true,
+  "bhps_exact_m1": "2/7",
+  "bhps_exact_m2": "5/49",
+  "checks": [
+    {
+      "id": "SYM-01",
+      "ref": "hep-ph/0404240 Eq. (12),(17)",
+      "residual": "0",
+      "title": "Non-singlet P^(V) - P^(-) = N_f (P_qq^S - P_qqb^S)"
+    },
+    {
+      "id": "SYM-02",
+      "ref": "hep-ph/0404240 Eq. (17)",
+      "residual": "0",
+      "title": "Degeneracy P^(V) = P^(-) when P_qq^S = P_qqb^S (LO and NLO)"
+    },
+    {
+      "id": "SYM-03",
+      "ref": "hep-ph/0404240 Eq. (10)",
+      "residual": "0",
+      "title": "NS eigenvector reconstruction c^- = f_c^- + f^V / N_f"
+    },
+    {
+      "id": "SYM-04",
+      "ref": "hep-ph/0404240 Eq. (15),(16)",
+      "residual": "0",
+      "title": "Eq. (15) equals Um * [cm0 + (UV/Um - 1) * fV / Nf]"
+    },
+    {
+      "id": "SYM-05",
+      "ref": "hep-ph/0403192 Sec. 3",
+      "residual": "0",
+      "title": "d^{abc}d_{abc}/N_c = 40/9 at N_c=3 (Tr(T^a T^b)=1/2 delta)"
+    },
+    {
+      "id": "SYM-06",
+      "ref": "hep-ph/0403192 Sec. 3",
+      "residual": "0",
+      "title": "d^{abc}d_{abc} normalization ratio = 16 vs Tr=1/2 unscaled d_{1/2}"
+    },
+    {
+      "id": "SYM-07",
+      "ref": "hep-ph/0403192 Eq. (4.19)-(4.20)",
+      "residual": "0",
+      "title": "Small-x leading coefficients D0^s = 40/27, D1^s = -80/27"
+    },
+    {
+      "id": "SYM-08",
+      "ref": "hep-ph/0404240 Eq. (19)",
+      "residual": "0",
+      "title": "1-loop RG integral of (alpha_s/4pi)^3 d ln q^2"
+    },
+    {
+      "id": "SYM-09",
+      "ref": "hep-ph/0404240 Eq. (20)",
+      "residual": "0",
+      "title": "b_0 = beta_0 / (4 pi) with beta_0 = 11 C_A - 2 N_f (C_A=3 -> 11-2Nf/3)"
+    },
+    {
+      "id": "SYM-10",
+      "ref": "hep-ph/0404240 Eq. (23)",
+      "residual": "0",
+      "title": "8 pi b_0 = 2 beta_0 equivalence in Eq. (23)"
+    },
+    {
+      "id": "SYM-11",
+      "ref": "DGLAP sum rule",
+      "residual": "0",
+      "title": "Exact charm-number conservation P_ns^(0)(N=1) = 0"
+    },
+    {
+      "id": "SYM-12",
+      "ref": "2311.00743 Eq. (B1)",
+      "residual": "0",
+      "title": "NNPDF4.0 evolution basis inversion c^- = (V - V_15) / 4"
+    },
+    {
+      "id": "SYM-13",
+      "ref": "2311.00743 Eq. (B1)",
+      "residual": "0",
+      "title": "Sum rule int V_15 = 3 iff int c^- = 0 (u=2,d=1,s=0)"
+    },
+    {
+      "id": "SYM-14",
+      "ref": "2311.00743 Eq. (B1)",
+      "residual": "0",
+      "title": "NNPDF4.0 singlet-flavor inversion c^+ = (Sigma_4 - T_15) / 4"
+    },
+    {
+      "id": "SYM-15",
+      "ref": "PLB 93 (1980) 451",
+      "residual": "0",
+      "title": "BHPS(1980) exact normalization int_0^1 f_BHPS(x) dx = 1"
+    },
+    {
+      "id": "SYM-16",
+      "ref": "PLB 93 (1980) 451",
+      "residual": "0",
+      "title": "BHPS(1980) exact <x> closed rational from polynomial + log moments"
+    },
+    {
+      "id": "SYM-17",
+      "ref": "PLB 93 (1980) 451",
+      "residual": "0",
+      "title": "BHPS(1980) exact <x^2> = exact rational closed form"
+    },
+    {
+      "id": "SYM-18",
+      "ref": "1311.1578 Eq. (C1)",
+      "residual": "0",
+      "title": "Beta 1st moment B(a+2,b+1)/B(a+1,b+1) = (a+1)/(a+b+2)"
+    },
+    {
+      "id": "SYM-19",
+      "ref": "1311.1578 Eq. (C1)",
+      "residual": "0",
+      "title": "Beta 2nd moment B(a+3,b+1)/B(a+1,b+1) = (a+1)(a+2)/((a+b+2)(a+b+3))"
+    },
+    {
+      "id": "SYM-20",
+      "ref": "1311.1578 Eq. (C2)",
+      "residual": "0",
+      "title": "Scaled delta-model 1st moment = x_B (a+1)/(a+b+2)"
+    },
+    {
+      "id": "SYM-21",
+      "ref": "1311.1578 Eq. (43),(C1)",
+      "residual": "0",
+      "title": "HLM Eq. (43) Delta P_c = 0 when (alpha,beta) = (alphab,betab)"
+    },
+    {
+      "id": "SYM-22",
+      "ref": "1311.1578 Eq. (C1)",
+      "residual": "0",
+      "title": "HLM crossing x^(alpha-alphab)(1-x)^(beta-betab) = B(a+1,b+1)/B(ab+1,bb+1)"
+    },
+    {
+      "id": "SYM-23",
+      "ref": "legacy solve.cpp",
+      "residual": "0",
+      "title": "Legacy solve.cpp unique zero crossing x_0 = (r/z)^2"
+    },
+    {
+      "id": "SYM-24",
+      "ref": "legacy solve.cpp",
+      "residual": "0",
+      "title": "Legacy solve.cpp exact 0th moment <x^0> = 0"
+    },
+    {
+      "id": "SYM-25",
+      "ref": "legacy solve.cpp",
+      "residual": "0",
+      "title": "Legacy solve.cpp exact <x^1> = -(b+1)/(2(a+b+2)(a+b+5/2)) < 0 ALWAYS"
+    },
+    {
+      "id": "SYM-26",
+      "ref": "legacy solve.cpp",
+      "residual": "0",
+      "title": "Legacy solve.cpp <x^2> exact algebraic negative identity"
+    },
+    {
+      "id": "SYM-27",
+      "ref": "2003.01078 Eq. (4)",
+      "residual": "0",
+      "title": "Conformal mapping z(0) = 0"
+    },
+    {
+      "id": "SYM-28",
+      "ref": "2003.01078 Eq. (4),(6)",
+      "residual": "0",
+      "title": "Conformal derivative dz/dQ^2|_{Q^2=0} = 1/(4 t_cut)"
+    },
+    {
+      "id": "SYM-29",
+      "ref": "2003.01078 Eq. (6)",
+      "residual": "0",
+      "title": "Charge radius <r^2> = -6 d(lam0 + lam1 z)/dQ^2|_0 = -6 lam1/(4 t_cut)"
+    },
+    {
+      "id": "SYM-30",
+      "ref": "2003.01078 Eq. (12)-(13)",
+      "residual": "0",
+      "title": "LFHQCD tau=5 zero crossing w(x_0) = (1 - alpha(0))/(5 - alpha(0))"
+    },
+    {
+      "id": "SYM-31",
+      "ref": "2003.01078 Eq. (12)-(13)",
+      "residual": "0",
+      "title": "LFHQCD w=x limit exact <x> = c_5 (1-a0)/((5-a0)(6-a0))"
+    },
+    {
+      "id": "SYM-32",
+      "ref": "Sign theorem",
+      "residual": "0",
+      "title": "Single-crossing zero-integral <x^0> = 0"
+    },
+    {
+      "id": "SYM-33",
+      "ref": "Sign theorem",
+      "residual": "0",
+      "title": "Single-crossing <x^1> = f_pos (1-x_0)/2 > 0 iff f>0 above x_0"
+    },
+    {
+      "id": "SYM-34",
+      "ref": "Sign theorem",
+      "residual": "0",
+      "title": "Single-crossing <x^2> = f_pos (1-x_0)(1+x_0)/3 > 0 iff f>0 above x_0"
+    },
+    {
+      "id": "SYM-35",
+      "ref": "2311.00743 Eq. (1)",
+      "residual": "0",
+      "title": "LHCb A_c = (Nc-Nb)/(Nc+Nb) vanishes iff Nc=Nb and satisfies 1 - A_c^2 = 4 Nc Nb / (Nc+Nb)^2"
+    },
+    {
+      "id": "SYM-36",
+      "ref": "SM EW coupling",
+      "residual": "0",
+      "title": "LO Z+c EW chiral asymmetry = 2 g_V^c g_A^c / ((g_V^c)^2 + (g_A^c)^2)"
+    }
+  ],
+  "n_checks": 36,
+  "schema": "pc3010-symbolic-proofs/1"
+}
