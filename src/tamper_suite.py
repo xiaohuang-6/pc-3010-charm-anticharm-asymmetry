@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""28/28 real physics/math + manifest tamper rejection tests for PC-003010."""
+"""30/30 real physics/math + manifest tamper rejection tests for PC-003010."""
 import argparse
 import copy
 import json
@@ -19,6 +19,7 @@ import build_manifest
 import audit_lhapdf
 import audit_legacy
 import audit_primary_sources
+import audit_behring_2025
 import exact_symbolic_proofs
 import arb_certify
 
@@ -38,6 +39,7 @@ def run_suite():
     sym = json.loads((ROOT / "data" / "symbolic_proofs.json").read_text(encoding="utf-8"))
     arb_d = json.loads((ROOT / "data" / "arb_cert_results.json").read_text(encoding="utf-8"))
     pa = json.loads((ROOT / "data" / "primary_source_audit.json").read_text(encoding="utf-8"))
+    beh = json.loads((ROOT / "data" / "behring_2025_ome_audit.json").read_text(encoding="utf-8"))
 
     tests = []
 
@@ -175,11 +177,24 @@ def run_suite():
     add("T27_primary_hide_table1_sum", t_pa_table1_sum_hidden)
     add("T28_model_pns_sign_flip", t_cm_pns_sign_flip)
 
+    def t_behring_a0_sign():
+        c = copy.deepcopy(beh)
+        c["exact_odd_N_eq16_eq17"]["N3"]["a0_over_nf"] = "-2.8216"
+        audit_behring_2025.verify_audit(c)
+
+    def t_behring_q2_4_sign():
+        c = copy.deepcopy(beh)
+        c["matching_q2_summary"]["ct18fc_real_valence_omef_mc1p59"]["Q2_4"]["x0p02_tot"] = -1.504e-4
+        audit_behring_2025.verify_audit(c)
+
+    add("T29_behring_a0_sign_flip", t_behring_a0_sign)
+    add("T30_behring_q2_4_sign_flip", t_behring_q2_4_sign)
+
     rejected = 0
     for label, fn in tests:
         if expect_reject(label, fn):
             rejected += 1
-    assert rejected == len(tests) == 28
+    assert rejected == len(tests) == 30
     print(f"TAMPER_TESTS_REJECTED={rejected}/{len(tests)}")
 
 

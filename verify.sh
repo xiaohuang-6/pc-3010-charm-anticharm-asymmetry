@@ -11,7 +11,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
 # 1. Refuse python3 -O and PYTHONOPTIMIZE=1 on every verification script
-for s in src/exact_symbolic_proofs.py src/arb_certify.py src/audit_lhapdf.py src/audit_legacy.py src/audit_primary_sources.py src/tamper_suite.py src/build_manifest.py; do
+for s in src/exact_symbolic_proofs.py src/arb_certify.py src/audit_lhapdf.py src/audit_legacy.py src/audit_primary_sources.py src/audit_behring_2025.py src/tamper_suite.py src/build_manifest.py; do
   if python3 -O -B "$s" --verify >/dev/null 2>&1; then
     echo "ERROR: python3 -O was not refused by $s" >&2
     exit 1
@@ -57,7 +57,10 @@ python3 -B src/audit_legacy.py --verify
 # 9. Computed primary-source audit check
 python3 -B src/audit_primary_sources.py --verify
 
-# 10. 28/28 real physics/math + manifest tamper tests rejected
+# 9b. Live 80-dps arXiv:2512.13508 massive OME audit check
+python3 -B src/audit_behring_2025.py --verify
+
+# 10. 30/30 real physics/math + manifest tamper tests rejected
 python3 -B src/tamper_suite.py --verify
 
 # 11. Secret/path/forbidden-file leak scan (never echo private paths)
