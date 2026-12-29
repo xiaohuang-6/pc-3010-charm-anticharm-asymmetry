@@ -4,6 +4,13 @@
 
 **Classification:** `partial result`.
 
+**Novelty vs. re-analysis scope:** This submission builds on, and does **not** claim as new, results already established in `arXiv:2211.01387` (`CT18FC`, which already reports negative high-$x$ $c^-(x, Q_0)$ with $c^-/c^+ \to -1$, negative asymmetric moments $\langle x^{1,2} \rangle_{c^-}$ for the meson-baryon models in Fig. 2, and the $\langle x \rangle_{c^+}$ values in Eq. `(A.1)`) or `arXiv:2311.00743` (`NNPDF4.0`, which already reports a positive valence charm peak near $x \sim 0.3$ at slightly below $2\sigma$, the zero-integral sum rule, stability across 3FNS/4FNS and $m_c$ variants, and the qualitative statement that the 3-loop perturbative valence component is tiny). All numerical moments, $xc^-(x,Q)$ profiles, zero crossings, pulls, and replica bands extracted from the public `CT18FC` (12 members) and `NNPDF4.0` (6 sets) LHAPDF6 ensembles are presented strictly as a **re-analysis of those public PDF sets**. The **new contributions** beyond those works are:
+1. Quantitative **cross-determination tension** on common integrated moments ($z = 0.65\text{–}1.15\sigma$ between `NNPDF4.0` and `CT18FC MBMC/MBME`) together with the explicit pointwise comparison showing that `NNPDF4.0` turns negative on $x \in [0.50, 0.80]$ (`c^-/c^+ = -0.436` at $x=0.60$, matching `MBMC`'s `-0.467` sign), reconciling the mild moment tension with opposite-sign $D^0/\bar D^0$ predictions in the $x \sim 0.15\text{–}0.45$ window (`arXiv:2406.03943`).
+2. Quantitative **3-loop radiative baseline separation** replacing qualitative statements: exact `NNPDF40_nnlo_as_01180` moments, crossing, and replica pulls, cross-checked against an independent ISO C++17 `MVV 2004` Eq. `(4.24)` + 1-loop RG calculation on real `CT18FC` valence PDFs (with 80-dps `mpmath` Mellin moments), plus per-baseline, scale-labeled ratios to candidate nonperturbative moments and peak amplitudes.
+3. Machine-checked **symbolic and interval-arithmetic certification** (`36/36` zero-residual SymPy proofs, including the exact theorem that the legacy `solve.cpp` Beta family forces $\langle x^1 \rangle < 0$ for all $a, b > -1$, and 80-dps `mpmath` / 50-digit Arb bounds cross-checked against ISO C++17 to `3.068e-13`).
+4. Read-only **forensic audit of the legacy `32,768`-row synthetic archive** (`32,768/32,768` forced-negative rows and $2.499 \times 10^{-6}$ midpoint-rule degradation near $a = -0.85$).
+5. Computed, **PNG-verified primary-source discrepancy audit** (`18/22` matches, `4` discrepancies: `CALC-08`, `CALC-09`, `CALC-16`, `CALC-21`; plus LaTeXML HTML vs. latest-PDF version differences `MAN-02`, `MAN-08`).
+
 ---
 
 ## 1. Non-Singlet QCD Structure and 3-Loop Radiative Baseline
@@ -16,11 +23,11 @@ which carries the new 3-loop color factor (`hep-ph/0403192`, Sec. 3, $\mathrm{Tr
 $$\frac{d^{abc}d_{abc}}{N_c} = \frac{(N_c^2-1)(N_c^2-4)}{N_c^2}\Big|_{N_c=3} = \frac{40}{9}.$$
 All identities above are symbolically certified with zero residual in `SYM-01`–`SYM-14` (`data/symbolic_proofs.json`).
 
-**Exact sign theorem (`SYM-08`–`SYM-10`):** At 1-loop running $\frac{d\alpha_s}{d\ln q^2} = -b_0 \alpha_s^2$ with $b_0 = \frac{11 C_A - 2 N_f}{12\pi} > 0$,
-$$K(Q, Q_0; N_f) \equiv \frac{1}{N_f}\int_{Q_0^2}^{Q^2} \frac{dq^2}{q^2}\left(\frac{\alpha_s(q^2)}{4\pi}\right)^3 = \frac{1}{2\beta_0(N_f)}\left[\left(\frac{\alpha_s(Q_0^2)}{4\pi}\right)^2 - \left(\frac{\alpha_s(Q^2)}{4\pi}\right)^2\right] > 0 \quad (Q > Q_0),$$
-where the factor of $N_f$ cancels against $P_{\rm ns}^{(2){\rm s}}(x) = N_f \tilde P_{\rm ns}^{(2){\rm s}}(x)$. Consequently, starting from $c^-(x, m_c) = 0$ (exact through NNLO matching in standard 4FNS schemes), the leading radiative asymmetry is
-$$c^-_N(Q^2) = K_{\rm eff}(Q, m_c)\,\tilde P_{{\rm ns}, N}^{(2){\rm s}}\,(u^{(V)} + d^{(V)})_N(Q^2).$$
-Because $u^{(V)} + d^{(V)} > 0$ at $N=2, 3$ and $\tilde P_{{\rm ns}, N}^{(2){\rm s}} < 0$ for all $N \ge 2$ (`data/charm_model_results.json`), the 3-loop radiative baseline yields strictly **negative** $\langle x \rangle_{c^-}^{\rm pert}$ and $\langle x^2 \rangle_{c^-}^{\rm pert}$ (positive only at very small $x \lesssim 0.002\text{–}0.004$).
+**Exact sign theorem (`SYM-08`–`SYM-10`):** Define $\beta_0(N_f) = 11 - \frac{2}{3}N_f$ (for $C_A = 3$) and $b_0 = \frac{11 C_A - 2 N_f}{12\pi} = \frac{\beta_0(N_f)}{4\pi} > 0$, so that 1-loop running $\frac{d\alpha_s}{d\ln q^2} = -b_0 \alpha_s^2$ is equivalently $\frac{d(\alpha_s/4\pi)}{d\ln q^2} = -\beta_0(N_f)\left(\frac{\alpha_s}{4\pi}\right)^2$. (In `SYM-08`, the symbol `b0` denotes $\beta_0(N_f)$ in $a_s = \alpha_s/(4\pi)$ variables; `SYM-09`–`SYM-10` verify $4\pi b_0 = \beta_0(N_f)$ and $8\pi b_0 = 2\beta_0(N_f)$.) Integrating directly gives
+$$K(Q, Q_0; N_f) \equiv \int_{Q_0^2}^{Q^2} \frac{dq^2}{q^2}\left(\frac{\alpha_s(q^2)}{4\pi}\right)^3 = \frac{1}{8\pi b_0}\left[\left(\frac{\alpha_s(Q_0^2)}{4\pi}\right)^2 - \left(\frac{\alpha_s(Q^2)}{4\pi}\right)^2\right] = \frac{1}{2\beta_0(N_f)}\left[\left(\frac{\alpha_s(Q_0^2)}{4\pi}\right)^2 - \left(\frac{\alpha_s(Q^2)}{4\pi}\right)^2\right] > 0 \quad (Q > Q_0),$$
+which has **no** $1/N_f$ prefactor and matches `evolution_kernel_K`, `K_from_alphas_table`, and `K_evol_mp` verbatim. Using `hep-ph/0404240` Eqs. `(15)` and `(19)–(23)`, the factor of $1/N_f$ enters the formula for $c^-$ and cancels against the overall $N_f$ in $P_{\rm ns}^{(2){\rm s}}(x) = N_f \tilde P_{\rm ns}^{(2){\rm s}}(x)$ (where $\tilde P_{\rm ns}^{(2){\rm s}} \equiv P_{\rm ns}^{(2){\rm s}}/N_f$ is `hep-ph/0404240` Eq. `(18)` divided by $N_f$). Starting from $c^-(x, m_c) = 0$ (exact through NNLO matching in standard 4FNS schemes), the leading radiative asymmetry is
+$$c^-_N(Q^2) = \frac{1}{N_f}\left(\frac{U_N^{(V)}(Q; Q_0)}{U_N^{(-)}(Q; Q_0)} - 1\right)(u^{(V)} + d^{(V)})_N(Q^2) = \frac{1}{N_f}\,K(Q, Q_0; N_f)\,P_{{\rm ns}, N}^{(2){\rm s}}\,(u^{(V)} + d^{(V)})_N(Q^2) = K(Q, Q_0; N_f)\,\tilde P_{{\rm ns}, N}^{(2){\rm s}}\,(u^{(V)} + d^{(V)})_N(Q^2).$$
+Across multiple flavor thresholds ($N_f = 3, 4, 5$), the code sums the threshold-matched segment integrals into $K_{\rm eff}(Q, Q_0) = \sum_{N_f} K(Q_{\rm hi}^{(N_f)}, Q_{\rm lo}^{(N_f)}; N_f)$ (without $1/N_f$) and multiplies by $\tilde P_{{\rm ns}, N}^{(2){\rm s}}$. Because $u^{(V)} + d^{(V)} > 0$ at $N=2, 3$ and $\tilde P_{{\rm ns}, N}^{(2){\rm s}} < 0$ for all $N \ge 2$ (`data/charm_model_results.json`), the 3-loop radiative baseline yields strictly **negative** $\langle x \rangle_{c^-}^{\rm pert}$ and $\langle x^2 \rangle_{c^-}^{\rm pert}$ (positive only at very small $x \lesssim 0.002\text{–}0.004$).
 
 **Validation against `hep-ph/0404240` Eq. `(24)` and production `NNPDF4.0` NNLO:**
 - Strange-quark benchmark ($Q_0=0.51\text{ GeV} \to Q^2=20\text{ GeV}^2$, `GRV98_proxy` valence): $K_{\rm eff} = 9.373\times 10^{-5}$, $\langle x(s-\bar s) \rangle = -2.730\times 10^{-4}$ (same sign and order of magnitude as printed $\approx -5\times 10^{-4}$).
@@ -32,11 +39,37 @@ Because $u^{(V)} + d^{(V)} > 0$ at $N=2, 3$ and $\tilde P_{{\rm ns}, N}^{(2){\rm
   - Real `CT18FC` valence + `MVV 2004` Eq. `(4.24)` ($Q_0=1.27\text{ GeV}$, $m_b=4.75\text{ GeV}$): $Q^2=20\text{ GeV}^2$ gives $\langle x \rangle_{c^-}=-9.70\times 10^{-5}$, $\langle x^2 \rangle_{c^-}=-1.08\times 10^{-5}$; $Q=100\text{ GeV}$ gives $-9.83\times 10^{-5}$, $-9.24\times 10^{-6}$.
 - **Scope note on 3-loop matching:** Standard 4FNS boundary matching at $\mu=m_c$ gives $c^-(x,m_c)=0$ through NNLO ($\mathcal{O}(\alpha_s^2)$). The non-logarithmic constant 3-loop massive operator matrix element $A_{Qq}^{(3),{\rm odd}}$ is a separate $\mathcal{O}(\alpha_s^3(m_c))$ boundary term not computed separately here; the evolution baseline above represents the leading logarithmic $\mathcal{O}(\alpha_s^3 \ln(Q^2/m_c^2))$ radiative contribution (and is directly matched by `NNPDF4.0`'s production NNLO grid above $Q_0=1.65\text{ GeV}$).
 
+### 1.1 Scale-Labeled Comparison of Radiative Baselines vs. Nonperturbative Candidates
+
+Because the two radiative baselines differ in input scale and valence PDFs (`NNPDF40_nnlo_as_01180`: $\langle x^2 \rangle_{c^-}^{\rm pert} = -6.630\times 10^{-6}$ at $Q^2=20\text{ GeV}^2$, $-6.649\times 10^{-6}$ at $Q=100\text{ GeV}$; real-`CT18FC`-valence `MVV 2004` + 1-loop RG: $-5.452\times 10^{-6}$ at $Q=1.65\text{ GeV}$, $-1.080\times 10^{-5}$ at $Q^2=20\text{ GeV}^2$, $-9.238\times 10^{-6}$ at $Q=100\text{ GeV}$), ratios $|\langle x^2 \rangle_{c^-}^{\rm cand}| / |\langle x^2 \rangle_{c^-}^{\rm pert}|$ must be quoted separately for each baseline with explicit scales:
+
+| Candidate $\langle x^2 \rangle_{c^-}$ (scale) | Value | vs. `NNPDF40` sym ($Q^2=20\text{ GeV}^2$) | vs. `NNPDF40` sym ($Q=100\text{ GeV}$) | vs. `CT18FC MVV` ($Q^2=20\text{ GeV}^2$) | vs. `CT18FC MVV` ($Q=100\text{ GeV}$) |
+|---|---:|---:|---:|---:|---:|
+| `CT18FC MBMC` ($Q=1.265\text{ GeV}$, 3FNS) | `-3.554e-4` | `53.6×` | `53.5×` | `32.9×` | `38.5×` |
+| `Sufian LFHQCD` (verbatim model) | `+5.281e-4` | `79.7×` | `79.4×` | `48.9×` | `57.2×` |
+| `CT18FC MBME` ($Q=1.265\text{ GeV}$, 3FNS) | `-6.669e-4` | `100.6×` | `100.3×` | `61.8×` | `72.2×` |
+| `NNPDF40 charmasy` ($Q=1.65\text{ GeV}$, 4FNS) | `+7.819e-4` | `117.9×` | `117.6×` | `72.4×` | `84.6×` |
+| `NNPDF40 charmasy` ($Q=1.51\text{ GeV}$, 3FNS) | `+8.396e-4` | `126.6×` | `126.3×` | `77.8×` | `90.9×` |
+| `HLM MBMC` ($C^{(0)}=2.4\%$ model) | `-8.440e-4` | `127.3×` | `126.9×` | `78.2×` | `91.4×` |
+| **Matched high-scale:** `CT18FC MBMC` ($Q^2=20\text{ GeV}^2$) | `-2.478e-4` | `37.4×` | — | `23.0×` | — |
+| **Matched high-scale:** `CT18FC MBMC` ($Q=100\text{ GeV}$) | `-1.555e-4` | — | `23.4×` | — | `16.8×` |
+| **Matched high-scale:** `CT18FC MBME` ($Q^2=20\text{ GeV}^2$) | `-4.569e-4` | `68.9×` | — | `42.3×` | — |
+| **Matched high-scale:** `CT18FC MBME` ($Q=100\text{ GeV}$) | `-2.846e-4` | — | `42.8×` | — | `30.8×` |
+| **Matched high-scale:** `NNPDF40 charmasy` ($Q^2=20\text{ GeV}^2$) | `+5.787e-4` | `87.3×` | — | `53.6×` | — |
+| **Matched high-scale:** `NNPDF40 charmasy` ($Q=100\text{ GeV}$) | `+3.552e-4` | — | `53.4×` | — | `38.4×` |
+
+(Note: the earlier shorthand `$53\times\text{–}126\times$` referred only to low-scale/model candidates divided by the `NNPDF40_nnlo_as_01180` baseline; dividing those same low-scale/model candidates by the `CT18FC MVV` baseline yields `$32.9\times\text{–}91.4\times$`, and comparing at matched $Q^2=20\text{ GeV}^2$ or $Q=100\text{ GeV}$ reduces the ratios further because DGLAP evolution damps high-$x$ moments. At $Q=1.65\text{ GeV}$ vs. `CT18FC MVV` at $Q=1.65\text{ GeV}$, `MBMC` ($1.265\text{ GeV}$) is `65.2×` and `NNPDF40 charmasy` ($1.65\text{ GeV}$) is `143.4×`. Larger `HLM MBME` / `δ`-function values at $C^{(0)}=2.4\%$ reach `169×–347×`.)
+
+Similarly, for the `NNPDF40 charmasy` peak $|xc^-(x)|$ at $x = 0.25$ and $x = 0.30$:
+- Low-scale peak (`Q=1.65 GeV`: `+0.01621`, `+0.01712`) vs. `NNPDF40_nnlo_as_01180`: `282×` ($x=0.25$) and `515×` ($x=0.30$) at $Q^2=20\text{ GeV}^2$; `326×` and `634×` at $Q=100\text{ GeV}$.
+- Low-scale peak (`Q=1.65 GeV`) vs. `CT18FC MVV`: `321×` ($x=0.25$) and `553×` ($x=0.30$) at $Q=1.65\text{ GeV}$; `231×` and `440×` at $Q=100\text{ GeV}$.
+- Matched high-scale comparisons: at $Q^2=20\text{ GeV}^2$ (`+0.01368`, `+0.01229`) vs. `NNPDF40_nnlo_as_01180` gives `238×` ($x=0.25$) and `370×` ($x=0.30$); at $Q=100\text{ GeV}$ (`+0.00884`, `+0.00631`) gives `178×` and `234×` vs. `NNPDF40_nnlo_as_01180`, and `126×` and `162×` vs. `CT18FC MVV`.
+
 ---
 
-## 2. Direct Official LHAPDF6 Ensemble Comparison (`CT18FC` & `NNPDF4.0`)
+## 2. Re-analysis of 7 Official LHAPDF6 Ensembles (`CT18FC` & `NNPDF4.0`)
 
-A zero-warning ISO C++17 multi-subgrid `lhagrid1` reader (`src/lhapdf_extract.cpp`) with log-bicubic interpolation (verified against bilinear interpolation on `CT18FC MBMC`: rel. diff $1.01\times 10^{-3}$) extracted summary observables from **7 official ensembles** (all 601 `.dat` member files; zero raw grid files redistributed in this repository). Second full extraction run was byte-identical.
+The underlying negative MBM asymmetry/moments (`CT18FC`) and positive valence peak near $x \sim 0.3$ (`NNPDF4.0`) were established by `arXiv:2211.01387` and `arXiv:2311.00743`, respectively. The tables below present our independent **re-analysis** of their released LHAPDF6 grids using a zero-warning ISO C++17 multi-subgrid `lhagrid1` reader (`src/lhapdf_extract.cpp`) with log-bicubic interpolation (verified against bilinear interpolation on `CT18FC MBMC`: rel. diff $1.01\times 10^{-3}$) across **7 official ensembles** (all 601 `.dat` member files; zero raw grid files redistributed in this repository). Second full extraction run was byte-identical.
 
 ### 2.1 Integrated Moments (reference scales near $m_c$)
 

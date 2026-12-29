@@ -177,7 +177,8 @@ double conv_Pns2S_tilde(double x, F&& f, const GLRule& gl) {
     return s;
 }
 
-// Compute K(Q, Q0; mc, mb) = int_{Q0^2}^{Q^2} (dq^2/q^2) (alpha_s/(4pi))^3 / nf
+// Compute K(Q, Q0; mc, mb) = int_{Q0^2}^{Q^2} (dq^2/q^2) (alpha_s/(4pi))^3
+// (multiplied downstream by Pns2S_tilde = P_ns^(2)S / nf, where 1/nf comes from hep-ph/0404240 Eq. (15))
 // using exact 1-loop running in each nf regime (3, 4, 5)
 double evolution_kernel_K(double Q0, double Q, double mz, double alphas_mz, double mc, double mb) {
     if (Q <= Q0) return 0.0;
